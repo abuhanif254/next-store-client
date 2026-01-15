@@ -26,7 +26,7 @@ export default function ItemsPage() {
     const categories = ['All', 'Electronics', 'Fashion', 'Home', 'Sports'];
 
     useEffect(() => {
-        fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api'}/items`)
+        fetch(`${process.env.NEXT_PUBLIC_API_URL || 'https://next-store-server-tau.vercel.app/api'}/items`)
             .then((res) => {
                 if (!res.ok) throw new Error('Failed to fetch items');
                 return res.json();

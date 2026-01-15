@@ -38,7 +38,7 @@ export default function AddItemPage() {
         setMessage(null);
 
         try {
-            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api'}/items`, {
+            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'https://next-store-server-tau.vercel.app/api'}/items`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

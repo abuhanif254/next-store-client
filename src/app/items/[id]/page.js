@@ -22,7 +22,7 @@ export default function ItemDetails({ params }) {
     useEffect(() => {
         if (!id) return;
 
-        fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api'}/items/${id}`)
+        fetch(`${process.env.NEXT_PUBLIC_API_URL || 'https://next-store-server-tau.vercel.app/api'}/items/${id}`)
             .then((res) => {
                 if (!res.ok) throw new Error('Failed to fetch item');
                 return res.json();
