@@ -37,14 +37,14 @@ export default function ItemDetails({ params }) {
     if (!item) return null;
 
     return (
-        <div className="bg-white min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+        <div className="bg-white dark:bg-gray-900 min-h-screen py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-300">
             <div className="max-w-7xl mx-auto">
-                <Link href="/items" className="text-indigo-600 hover:text-indigo-800 mb-8 inline-block">
+                <Link href="/items" className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 mb-8 inline-block font-medium">
                     &larr; Back to Items
                 </Link>
-                <div className="lg:grid lg:grid-cols-2 lg:gap-x-8 lg:items-start">
+                <div className="lg:grid lg:grid-cols-2 lg:gap-x-12 lg:items-start">
                     <div className="flex-col-reverse">
-                        <div className="w-full aspect-w-1 aspect-h-1 rounded-lg overflow-hidden sm:aspect-w-2 sm:aspect-h-3">
+                        <div className="w-full aspect-w-1 aspect-h-1 rounded-3xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-800">
                             <img
                                 src={item.image}
                                 alt={item.name}
@@ -55,16 +55,16 @@ export default function ItemDetails({ params }) {
                     </div>
 
                     <div className="mt-10 px-4 sm:px-0 sm:mt-16 lg:mt-0">
-                        <h1 className="text-3xl font-extrabold tracking-tight text-gray-900">{item.name}</h1>
+                        <h1 className="text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white">{item.name}</h1>
 
-                        <div className="mt-3">
+                        <div className="mt-4">
                             <h2 className="sr-only">Product information</h2>
-                            <p className="text-3xl text-gray-900">${item.price}</p>
+                            <p className="text-4xl font-bold text-indigo-600 dark:text-indigo-400">${item.price}</p>
                         </div>
 
-                        <div className="mt-6">
+                        <div className="mt-8">
                             <h3 className="sr-only">Description</h3>
-                            <div className="text-base text-gray-700 space-y-6">
+                            <div className="text-lg text-gray-700 dark:text-gray-300 space-y-6 leading-relaxed">
                                 <p>{item.description}</p>
                             </div>
                         </div>
@@ -72,19 +72,19 @@ export default function ItemDetails({ params }) {
                         <div className="mt-10 flex">
                             <button
                                 type="button"
-                                className="max-w-xs flex-1 bg-indigo-600 border border-transparent rounded-md py-3 px-8 flex items-center justify-center text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:w-full"
+                                className="max-w-xs flex-1 bg-indigo-600 border border-transparent rounded-xl py-4 px-8 flex items-center justify-center text-lg font-bold text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:w-full shadow-lg hover:shadow-indigo-500/30 transition-all"
                             >
                                 Add to cart
                             </button>
                         </div>
 
-                        <section aria-labelledby="details-heading" className="mt-12">
-                            <h2 id="details-heading" className="text-lg font-medium text-gray-900">Details</h2>
-                            <div className="mt-4 border-t border-gray-200 py-6">
-                                <ul className="pl-4 list-disc text-sm text-gray-700 space-y-2">
-                                    <li>High quality materials</li>
-                                    <li>Fast delivery available</li>
-                                    <li>Official warranty included</li>
+                        <section aria-labelledby="details-heading" className="mt-12 bg-gray-50 dark:bg-gray-800/50 rounded-2xl p-6">
+                            <h2 id="details-heading" className="text-lg font-bold text-gray-900 dark:text-white">Product Highlights</h2>
+                            <div className="mt-4">
+                                <ul className="pl-4 list-disc text-sm text-gray-700 dark:text-gray-300 space-y-2">
+                                    <li>High quality materials ensuring durability.</li>
+                                    <li>Fast delivery available worldwide.</li>
+                                    <li>Official warranty typically included.</li>
                                 </ul>
                             </div>
                         </section>

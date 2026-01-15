@@ -2,47 +2,76 @@
 
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
+import { useTheme } from '@/context/ThemeContext';
 import { useState } from 'react';
 
 export default function Navbar() {
     const { user, logout } = useAuth();
+    const { theme, toggleTheme } = useTheme();
     const [isOpen, setIsOpen] = useState(false);
 
     return (
-        <nav className="bg-white shadow-lg fixed w-full z-50 top-0">
+        <nav className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-md shadow-sm fixed w-full z-50 top-0 transition-colors duration-300 border-b border-gray-200 dark:border-gray-800">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between h-16">
-                    <div className="flex">
-                        <Link href="/" className="flex-shrink-0 flex items-center">
-                            <span className="font-bold text-xl text-indigo-600">NextStore</span>
+                    <div className="flex items-center">
+                        <Link href="/" className="flex-shrink-0 flex items-center group">
+                            <span className="font-extrabold text-2xl bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text text-transparent group-hover:scale-105 transition-transform">
+                                NextStore
+                            </span>
                         </Link>
                     </div>
                     <div className="hidden sm:ml-6 sm:flex sm:items-center sm:space-x-8">
-                        <Link href="/" className="text-gray-500 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">
+                        <Link href="/" className="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">
                             Home
                         </Link>
-                        <Link href="/items" className="text-gray-500 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">
-                            Items
+                        <Link href="/items" className="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                            Shop
                         </Link>
+
+                        {/* Theme Toggle */}
+                        <button
+                            onClick={toggleTheme}
+                            className="p-2 rounded-full text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors focus:outline-none"
+                            aria-label="Toggle Theme"
+                        >
+                            {theme === 'light' ? '🌙' : '☀️'}
+                        </button>
+
                         {user ? (
                             <>
-                                <Link href="/add-item" className="text-gray-500 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">
+                                <Link href="/add-item" className="bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200 dark:hover:bg-indigo-900/50 px-3 py-2 rounded-md text-sm font-medium transition-colors">
                                     Add Item
                                 </Link>
-                                <button
-                                    onClick={logout}
-                                    className="text-gray-500 hover:text-red-600 px-3 py-2 rounded-md text-sm font-medium"
-                                >
-                                    Logout
-                                </button>
+                                <div className="relative group">
+                                    <button className="flex items-center space-x-2 text-gray-700 dark:text-gray-200 hover:text-indigo-600">
+                                        <div className="h-8 w-8 rounded-full bg-indigo-500 flex items-center justify-center text-white font-bold">
+                                            {user.name ? user.name[0].toUpperCase() : 'U'}
+                                        </div>
+                                    </button>
+                                    <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg py-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform origin-top-right">
+                                        <button
+                                            onClick={logout}
+                                            className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                                        >
+                                            Sign out
+                                        </button>
+                                    </div>
+                                </div>
                             </>
                         ) : (
-                            <Link href="/login" className="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-indigo-700">
+                            <Link href="/login" className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-5 py-2 rounded-full text-sm font-bold hover:shadow-lg hover:scale-105 transition-all duration-200">
                                 Login
                             </Link>
                         )}
                     </div>
                     <div className="-mr-2 flex items-center sm:hidden">
+                        <button
+                            onClick={toggleTheme}
+                            className="mr-2 p-2 rounded-full text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors focus:outline-none"
+                        >
+                            {theme === 'light' ? '🌙' : '☀️'}
+                        </button>
                         <button
                             onClick={() => setIsOpen(!isOpen)}
                             className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500"
@@ -62,29 +91,30 @@ export default function Navbar() {
                 </div>
             </div>
 
+            {/* Mobile Menu */}
             {isOpen && (
-                <div className="sm:hidden">
-                    <div className="pt-2 pb-3 space-y-1">
-                        <Link href="/" className="bg-indigo-50 border-l-4 border-indigo-500 text-indigo-700 block pl-3 pr-4 py-2 text-base font-medium">
+                <div className="sm:hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800">
+                    <div className="pt-2 pb-3 space-y-1 px-2">
+                        <Link href="/" className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-200 hover:text-indigo-600 hover:bg-gray-50 dark:hover:bg-gray-800">
                             Home
                         </Link>
-                        <Link href="/items" className="border-transparent text-gray-500 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700 block pl-3 pr-4 py-2 text-base font-medium">
-                            Items
+                        <Link href="/items" className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-200 hover:text-indigo-600 hover:bg-gray-50 dark:hover:bg-gray-800">
+                            Shop
                         </Link>
                         {user ? (
                             <>
-                                <Link href="/add-item" className="border-transparent text-gray-500 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700 block pl-3 pr-4 py-2 text-base font-medium">
+                                <Link href="/add-item" className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-200 hover:text-indigo-600 hover:bg-gray-50 dark:hover:bg-gray-800">
                                     Add Item
                                 </Link>
                                 <button
                                     onClick={logout}
-                                    className="w-full text-left border-transparent text-gray-500 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700 block pl-3 pr-4 py-2 text-base font-medium"
+                                    className="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"
                                 >
                                     Logout
                                 </button>
                             </>
                         ) : (
-                            <Link href="/login" className="border-transparent text-gray-500 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700 block pl-3 pr-4 py-2 text-base font-medium">
+                            <Link href="/login" className="block px-3 py-2 rounded-md text-base font-medium text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-900/20">
                                 Login
                             </Link>
                         )}
