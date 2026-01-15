@@ -20,6 +20,8 @@ export const metadata = {
 };
 
 import { ThemeProvider } from "@/context/ThemeContext";
+import { CartProvider } from "@/context/CartContext";
+import { ToastProvider } from "@/context/ToastContext";
 
 // ... constants ...
 
@@ -30,13 +32,17 @@ export default function RootLayout({ children }) {
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300`}
       >
         <ThemeProvider>
-          <AuthProvider>
-            <Navbar />
-            <main className="flex-grow pt-16">
-              {children}
-            </main>
-            <Footer />
-          </AuthProvider>
+          <ToastProvider>
+            <CartProvider>
+              <AuthProvider>
+                <Navbar />
+                <main className="flex-grow pt-16">
+                  {children}
+                </main>
+                <Footer />
+              </AuthProvider>
+            </CartProvider>
+          </ToastProvider>
         </ThemeProvider>
       </body>
     </html>
