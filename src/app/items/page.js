@@ -1,12 +1,13 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, Suspense } from 'react';
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
 import { useToast } from '@/context/ToastContext';
 import { useSearchParams, useRouter } from 'next/navigation';
+import Image from 'next/image';
 
-export default function ItemsPage() {
+function ItemsListContent() {
     const [items, setItems] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -57,15 +58,13 @@ export default function ItemsPage() {
                     item.description.toLowerCase().includes(searchQuery.toLowerCase());
                 const matchesCategory = selectedCategory === 'All' ||
                     (item.category && item.category.toLowerCase() === selectedCategory.toLowerCase()) ||
-                    (!item.category && selectedCategory === 'All'); // Handle items without category elegantly
-                // Note: Our mock data might not have categories yet, so let's verify mock seed data later.
-                // For now, assume simple filtering.
-                return matchesSearch;
+                    (!item.category && selectedCategory === 'All');
+                return matchesSearch && matchesCategory;
             })
             .sort((a, b) => {
                 if (sortBy === 'price-low') return a.price - b.price;
                 if (sortBy === 'price-high') return b.price - a.price;
-                return 0; // Default order
+                return 0;
             });
     }, [items, searchQuery, selectedCategory, sortBy]);
 
@@ -100,7 +99,23 @@ export default function ItemsPage() {
                     </div>
 
                     {/* Controls */}
-                    <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+                    <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto items-center">
+                        {/* Categories */}
+                        <div className="flex gap-2 overflow-x-auto pb-2 sm:pb-0 no-scrollbar">
+                            {categories.map((cat) => (
+                                <button
+                                    key={cat}
+                                    onClick={() => setSelectedCategory(cat)}
+                                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap ${selectedCategory === cat
+                                        ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-200 dark:shadow-none'
+                                        : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700'
+                                        }`}
+                                >
+                                    {cat}
+                                </button>
+                            ))}
+                        </div>
+
                         {/* Search */}
                         <div className="relative">
                             <input
@@ -141,14 +156,14 @@ export default function ItemsPage() {
                         {filteredItems.map((item) => (
                             <div key={item.id} className="group relative bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-3xl flex flex-col overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
                                 <div className="aspect-w-3 aspect-h-4 bg-gray-200 dark:bg-gray-700 group-hover:opacity-90 sm:aspect-none sm:h-64 transition-opacity relative">
-                                    <img
+                                    <Image
                                         src={item.image}
                                         alt={item.name}
+                                        width={400}
+                                        height={500}
                                         className="w-full h-full object-center object-cover sm:w-full sm:h-full"
-                                        onError={(e) => { e.target.src = 'https://via.placeholder.com/300'; }}
                                     />
 
-                                    {/* Floating Add to Cart Button */}
                                     <button
                                         onClick={(e) => handleAddToCart(e, item)}
                                         className="absolute bottom-4 right-4 bg-white dark:bg-gray-900 text-gray-900 dark:text-white p-3 rounded-full shadow-lg hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-600 transition-all duration-300 transform translate-y-12 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 z-10"
@@ -180,5 +195,17 @@ export default function ItemsPage() {
                 )}
             </div>
         </div>
+    );
+}
+
+export default function ItemsPage() {
+    return (
+        <Suspense fallback={
+            <div className="min-h-screen flex items-center justify-center bg-white dark:bg-gray-900 transition-colors duration-300">
+                <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-indigo-600"></div>
+            </div>
+        }>
+            <ItemsListContent />
+        </Suspense>
     );
 }

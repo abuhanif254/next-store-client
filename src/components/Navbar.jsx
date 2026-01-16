@@ -36,13 +36,16 @@ export default function Navbar() {
                                 Shop
                             </Link>
 
-                            {/* Theme Toggle */}
                             <button
                                 onClick={toggleTheme}
                                 className="p-2 rounded-full text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors focus:outline-none"
                                 aria-label="Toggle Theme"
                             >
-                                {theme === 'light' ? '🌙' : '☀️'}
+                                {theme === 'light' ? (
+                                    <span role="img" aria-label="moon">🌙</span>
+                                ) : (
+                                    <span role="img" aria-label="sun">☀️</span>
+                                )}
                             </button>
 
                             {/* Cart Button */}
@@ -51,7 +54,7 @@ export default function Navbar() {
                                 className="relative p-2 rounded-full text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors focus:outline-none"
                                 aria-label="Open Cart"
                             >
-                                <span className="text-xl">🛒</span>
+                                <span className="text-xl" role="img" aria-label="cart">🛒</span>
                                 {cartItemCount > 0 && (
                                     <span className="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-indigo-600 rounded-full">
                                         {cartItemCount}
@@ -91,7 +94,7 @@ export default function Navbar() {
                                 onClick={() => setIsCartOpen(true)}
                                 className="mr-2 relative p-2 rounded-full text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors focus:outline-none"
                             >
-                                🛒
+                                <span role="img" aria-label="cart">🛒</span>
                                 {cartItemCount > 0 && (
                                     <span className="absolute top-0 right-0 inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-indigo-600 rounded-full">
                                         {cartItemCount}
@@ -102,7 +105,11 @@ export default function Navbar() {
                                 onClick={toggleTheme}
                                 className="mr-2 p-2 rounded-full text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors focus:outline-none"
                             >
-                                {theme === 'light' ? '🌙' : '☀️'}
+                                {theme === 'light' ? (
+                                    <span role="img" aria-label="moon">🌙</span>
+                                ) : (
+                                    <span role="img" aria-label="sun">☀️</span>
+                                )}
                             </button>
                             <button
                                 onClick={() => setIsOpen(!isOpen)}

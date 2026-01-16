@@ -15,18 +15,15 @@ export default function Footer() {
                             Making shopping fun, easy, and accessible for everyone. Join the revolution today!
                         </p>
                         <div className="flex space-x-4">
-                            <a href="#" className="text-gray-400 hover:text-indigo-500 transition-colors">
-                                <span className="sr-only">Twitter</span>
-                                🐦
-                            </a>
-                            <a href="#" className="text-gray-400 hover:text-indigo-500 transition-colors">
-                                <span className="sr-only">GitHub</span>
-                                🐙
-                            </a>
-                            <a href="#" className="text-gray-400 hover:text-indigo-500 transition-colors">
-                                <span className="sr-only">Discord</span>
-                                💬
-                            </a>
+                            <button className="text-gray-400 hover:text-indigo-500 transition-colors" aria-label="Twitter">
+                                <span role="img" aria-label="bird">🐦</span>
+                            </button>
+                            <button className="text-gray-400 hover:text-indigo-500 transition-colors" aria-label="GitHub">
+                                <span role="img" aria-label="octopus">🐙</span>
+                            </button>
+                            <button className="text-gray-400 hover:text-indigo-500 transition-colors" aria-label="Discord">
+                                <span role="img" aria-label="speech balloon">💬</span>
+                            </button>
                         </div>
                     </div>
 
@@ -37,7 +34,7 @@ export default function Footer() {
                             <li><Link href="/items" className="text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">All Products</Link></li>
                             <li><Link href="/items?category=electronics" className="text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Electronics</Link></li>
                             <li><Link href="/items?category=fashion" className="text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Fashion</Link></li>
-                            <li><Link href="/items?category=home" className="text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Home & Garden</Link></li>
+                            <li><Link href="/items?category=home" className="text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Home &amp; Garden</Link></li>
                         </ul>
                     </div>
 

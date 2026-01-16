@@ -4,6 +4,7 @@ import { useState, useEffect, use } from 'react';
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
 import { useToast } from '@/context/ToastContext';
+import Image from 'next/image';
 
 export default function ItemDetails({ params }) {
     // Unwrap params using React 19's use() API or just await if it was server, 
@@ -70,11 +71,12 @@ export default function ItemDetails({ params }) {
                     {/* Image Gallery */}
                     <div className="flex-col-reverse">
                         <div className="w-full aspect-w-4 aspect-h-3 rounded-3xl overflow-hidden shadow-2xl border border-gray-100 dark:border-gray-800 relative group">
-                            <img
+                            <Image
                                 src={item.image}
                                 alt={item.name}
+                                width={800}
+                                height={600}
                                 className="w-full h-full object-center object-cover transform group-hover:scale-105 transition-transform duration-500"
-                                onError={(e) => { e.target.src = 'https://via.placeholder.com/600'; }}
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                         </div>
@@ -127,19 +129,19 @@ export default function ItemDetails({ params }) {
                             <h2 id="details-heading" className="text-xl font-bold text-gray-900 dark:text-white mb-4">Why buy this?</h2>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div className="flex items-start">
-                                    <div className="flex-shrink-0 h-6 w-6 flex items-center justify-center rounded-full bg-indigo-100 text-indigo-600 font-bold text-xs mt-0.5">✓</div>
+                                    <div className="flex-shrink-0 h-6 w-6 flex items-center justify-center rounded-full bg-indigo-100 text-indigo-600 font-bold text-xs mt-0.5" role="img" aria-label="check">✓</div>
                                     <p className="ml-3 text-sm text-gray-600 dark:text-gray-300">Premium quality materials</p>
                                 </div>
                                 <div className="flex items-start">
-                                    <div className="flex-shrink-0 h-6 w-6 flex items-center justify-center rounded-full bg-indigo-100 text-indigo-600 font-bold text-xs mt-0.5">✓</div>
+                                    <div className="flex-shrink-0 h-6 w-6 flex items-center justify-center rounded-full bg-indigo-100 text-indigo-600 font-bold text-xs mt-0.5" role="img" aria-label="check">✓</div>
                                     <p className="ml-3 text-sm text-gray-600 dark:text-gray-300">2-year official warranty</p>
                                 </div>
                                 <div className="flex items-start">
-                                    <div className="flex-shrink-0 h-6 w-6 flex items-center justify-center rounded-full bg-indigo-100 text-indigo-600 font-bold text-xs mt-0.5">✓</div>
+                                    <div className="flex-shrink-0 h-6 w-6 flex items-center justify-center rounded-full bg-indigo-100 text-indigo-600 font-bold text-xs mt-0.5" role="img" aria-label="check">✓</div>
                                     <p className="ml-3 text-sm text-gray-600 dark:text-gray-300">Free 30-day returns</p>
                                 </div>
                                 <div className="flex items-start">
-                                    <div className="flex-shrink-0 h-6 w-6 flex items-center justify-center rounded-full bg-indigo-100 text-indigo-600 font-bold text-xs mt-0.5">✓</div>
+                                    <div className="flex-shrink-0 h-6 w-6 flex items-center justify-center rounded-full bg-indigo-100 text-indigo-600 font-bold text-xs mt-0.5" role="img" aria-label="check">✓</div>
                                     <p className="ml-3 text-sm text-gray-600 dark:text-gray-300">24/7 Customer support</p>
                                 </div>
                             </div>

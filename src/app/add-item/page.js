@@ -24,7 +24,7 @@ export default function AddItemPage() {
     }, [user, authLoading, router]);
 
     if (authLoading || !user) {
-        return <div className="min-h-screen flex items-center justify-center">Checking authorization...</div>;
+        return <div className="min-h-screen flex items-center justify-center">Checking authorization&hellip;</div>;
     }
 
     const handleChange = (e) => {
@@ -38,7 +38,8 @@ export default function AddItemPage() {
         setMessage(null);
 
         try {
-            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'https://next-store-server-tau.vercel.app/api'}/items`, {
+            const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://next-store-server-tau.vercel.app/api';
+            const res = await fetch(`${API_BASE}/items`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

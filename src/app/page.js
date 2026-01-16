@@ -10,7 +10,7 @@ export default function Home() {
             New Arrivals are here!
           </div>
           <h1 className="text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white sm:text-5xl md:text-6xl mb-6">
-            Shopping made <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-purple-600">fun & easy.</span>
+            Shopping made <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-purple-600">fun &amp; easy.</span>
           </h1>
           <p className="max-w-xl mx-auto text-lg text-gray-500 dark:text-gray-400 mb-10">
             Explore our curated collection of gadgets, fashion, and home essentials.
@@ -31,14 +31,14 @@ export default function Home() {
       <section className="py-20 bg-gray-50 dark:bg-gray-800/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">Why you'll love us</h2>
-            <p className="text-gray-500 dark:text-gray-400">We're not just another store. We're your shopping buddies.</p>
+            <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">Why you&apos;ll love us</h2>
+            <p className="text-gray-500 dark:text-gray-400">We&apos;re not just another store. We&apos;re your shopping buddies.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {[
-              { title: "Super Fast Shipping", icon: "🚀", desc: "Zoom! Your order arrives before you know it." },
-              { title: "Safe & Sound", icon: "🛡️", desc: "Your payments are locked down tighter than fort knox." },
-              { title: "We're Here 24/7", icon: "👋", desc: "Got a question correctly at 3 AM? We're awake too!" },
+              { title: "Super Fast Shipping", icon: <span role="img" aria-label="rocket">🚀</span>, desc: "Zoom! Your order arrives before you know it." },
+              { title: "Safe & Sound", icon: <span role="img" aria-label="shield">🛡️</span>, desc: "Your payments are locked down tighter than fort knox." },
+              { title: "We're Here 24/7", icon: <span role="img" aria-label="waving hand">👋</span>, desc: "Got a question correctly at 3 AM? We're awake too!" },
             ].map((feature, idx) => (
               <div key={idx} className="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-sm hover:shadow-md transition-shadow duration-200 text-center border border-gray-100 dark:border-gray-700">
                 <div className="text-5xl mb-6">{feature.icon}</div>
@@ -56,7 +56,7 @@ export default function Home() {
           <div className="flex justify-between items-end mb-10">
             <div>
               <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Explore Categories</h2>
-              <p className="text-gray-500 dark:text-gray-400">Find exactly what you're looking for.</p>
+              <p className="text-gray-500 dark:text-gray-400">Find exactly what you&apos;re looking for.</p>
             </div>
             <Link href="/items" className="hidden sm:block text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
               View All &rarr;
@@ -66,8 +66,8 @@ export default function Home() {
             {['Electronics', 'Fashion', 'Home', 'Sports'].map((cat, idx) => (
               <Link key={idx} href={`/items?category=${cat.toLowerCase()}`} className="group relative h-48 rounded-3xl overflow-hidden cursor-pointer">
                 <div className={`absolute inset-0 bg-gradient-to-br ${idx === 0 ? 'from-blue-400 to-indigo-600' :
-                    idx === 1 ? 'from-pink-400 to-rose-600' :
-                      idx === 2 ? 'from-green-400 to-emerald-600' : 'from-orange-400 to-amber-600'
+                  idx === 1 ? 'from-pink-400 to-rose-600' :
+                    idx === 2 ? 'from-green-400 to-emerald-600' : 'from-orange-400 to-amber-600'
                   } opacity-90 transition duration-300 group-hover:scale-110`}></div>
                 <div className="absolute inset-0 flex items-center justify-center">
                   <span className="text-white font-bold text-2xl tracking-wide group-hover:scale-105 transition-transform">{cat}</span>
@@ -93,8 +93,8 @@ export default function Home() {
             <div className="relative px-8 py-16 md:px-16 md:py-20 flex flex-col md:flex-row items-center justify-between z-10">
               <div className="text-center md:text-left mb-8 md:mb-0 max-w-lg">
                 <span className="inline-block py-1 px-3 rounded-lg bg-indigo-800 text-indigo-200 text-sm font-semibold mb-4">Limited Time Offer</span>
-                <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Summer Vibes Sale! ☀️</h2>
-                <p className="text-indigo-200 text-lg">Grab up to 50% off on selected items. Don't miss out on the heat!</p>
+                <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Summer Vibes Sale! <span role="img" aria-label="sun">☀️</span></h2>
+                <p className="text-indigo-200 text-lg">Grab up to 50% off on selected items. Don&apos;t miss out on the heat!</p>
               </div>
               <Link href="/items?sale=true" className="px-8 py-4 bg-white text-indigo-900 font-bold rounded-2xl shadow-lg hover:bg-gray-50 transform hover:scale-105 transition-all duration-200">
                 Check Deals
@@ -107,7 +107,7 @@ export default function Home() {
       {/* 5. Testimonials - Informal Cards */}
       <section className="py-20 bg-gray-50 dark:bg-gray-800/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-12 text-center">Wall of Love ❤️</h2>
+          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-12 text-center">Wall of Love <span role="img" aria-label="heart">❤️</span></h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               { name: "Alex P.", role: "Gadget Lover", text: "Honestly, the best shopping experience I've had in ages. Super chill and fast." },
@@ -116,7 +116,7 @@ export default function Home() {
             ].map((review, i) => (
               <div key={i} className="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 flex flex-col h-full">
                 <div className="flex-grow">
-                  <div className="text-indigo-500 text-4xl mb-4">“</div>
+                  <div className="text-indigo-500 text-4xl mb-4">&ldquo;</div>
                   <p className="text-gray-600 dark:text-gray-300 italic text-lg mb-6">{review.text}</p>
                 </div>
                 <div className="flex items-center mt-auto pt-6 border-t border-gray-100 dark:border-gray-700">
@@ -137,7 +137,7 @@ export default function Home() {
       {/* 6. Newsletter - Informal */}
       <section className="py-20 bg-white dark:bg-gray-900">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">Don't be a stranger!</h2>
+          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">Don&apos;t be a stranger!</h2>
           <p className="text-gray-500 dark:text-gray-400 mb-8 max-w-xl mx-auto">Join our friendly mailing list. No spam, just good vibes and occasional discounts.</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
             <input
@@ -158,7 +158,7 @@ export default function Home() {
           <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-10 text-center">Quick Questions</h2>
           <div className="space-y-4">
             {[
-              { q: "Is shipping really free?", a: "Yep! On all orders over $50. Otherwise it's just a coffee's worth." },
+              { q: "Is shipping really free?", a: "Yep! On all orders over $50. Otherwise it&apos;s just a coffee&apos;s worth." },
               { q: "Can I return stuff?", a: "Totally. You have 30 days to decide if you love it." },
               { q: "Do you ship to Mars?", a: "Not yet, but we ship almost everywhere else on Earth!" },
             ].map((faq, idx) => (

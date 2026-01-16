@@ -3,12 +3,12 @@
 import { useCart } from '@/context/CartContext';
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { useTheme } from '@/context/ThemeContext';
+
+import Image from 'next/image';
 
 export default function CartDrawer({ isOpen, onClose }) {
     const { items, total, removeFromCart, updateQuantity, clearCart } = useCart();
     const drawerRef = useRef(null);
-    const { theme } = useTheme();
 
     // Close drawer when clicking outside
     useEffect(() => {
@@ -66,11 +66,12 @@ export default function CartDrawer({ isOpen, onClose }) {
                             items.map((item) => (
                                 <div key={item.id} className="flex gap-4">
                                     <div className="h-20 w-20 flex-shrink-0 overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800">
-                                        <img
+                                        <Image
                                             src={item.image}
                                             alt={item.name}
+                                            width={80}
+                                            height={80}
                                             className="h-full w-full object-cover object-center"
-                                            onError={(e) => { e.target.src = 'https://via.placeholder.com/150'; }}
                                         />
                                     </div>
                                     <div className="flex flex-1 flex-col">
@@ -123,12 +124,11 @@ export default function CartDrawer({ isOpen, onClose }) {
                                 Shipping and taxes calculated at checkout.
                             </p>
                             <div className="space-y-3">
-                                <a
-                                    href="#"
+                                <button
                                     className="flex items-center justify-center rounded-xl border border-transparent bg-indigo-600 px-6 py-3 text-base font-bold text-white shadow-sm hover:bg-indigo-700 transition-all"
                                 >
                                     Checkout
-                                </a>
+                                </button>
                                 <button
                                     onClick={clearCart}
                                     className="w-full flex items-center justify-center rounded-xl border border-gray-300 dark:border-gray-700 px-6 py-3 text-base font-medium text-gray-700 dark:text-gray-300 shadow-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition-all"
@@ -145,7 +145,7 @@ export default function CartDrawer({ isOpen, onClose }) {
                                         onClick={onClose}
                                     >
                                         Continue Shopping
-                                        <span aria-hidden="true"> &rarr;</span>
+                                        <span aria-hidden="true" role="img" aria-label="arrow"> &rarr;</span>
                                     </button>
                                 </p>
                             </div>
